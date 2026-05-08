@@ -6,12 +6,16 @@ SAMURAI Sprint のタスクボードアプリ。スプリント管理・タス�
 
 ## 技術スタック
 
-- フロントエンド: React 18 + Vite 6
-- スタイル: Plain CSS（BEM 命名）
-- 状態管理: React `useState` / `useEffect`
-- データ永続化: `localStorage`
-- ビルドツール: Vite
-- デプロイ: GitHub Actions → GitHub Pages
+| カテゴリ | 技術 |
+|---|---|
+| フロントエンド | React 18.3.1 |
+| ビルドツール | Vite 6 |
+| スタイル | Plain CSS（BEM 命名） |
+| 状態管理 | React `useState` / `useEffect` |
+| データ永続化 | `localStorage`（キー: `task-board:tasks`） |
+| ID 生成 | `crypto.randomUUID()` |
+| CI/CD | GitHub Actions |
+| ホスティング | GitHub Pages |
 
 ## ディレクトリ構成
 
@@ -32,11 +36,18 @@ task-board-20260508/
 
 - **ファイル名**: PascalCase（例: `TaskItem.jsx`、`AddTaskForm.jsx`）
 - **コンポーネント関数名**: PascalCase（ファイル名と一致させる）
-- **CSS クラス名**: BEM 記法（例: `.task-item`、`.task-item__text`、`.task-item--done`）
+- **CSS クラス名**: BEM 記法
+  - Block: `.board`、`.task-list`、`.task-item`
+  - Element: `.board__title`、`.board__input`、`.task-item__text`、`.task-item__delete-btn`
+  - Modifier: `.task-item--done`
 - **props**: camelCase（例: `onToggle`、`onDelete`、`isCompleted`）
-- **イベントハンドラー**: `handle〇〇` / `on〇〇`（例: `handleKeyDown`、`onDelete`）
+- **イベントハンドラー**: `handle〇〇`（例: `handleAdd`、`handleToggle`、`handleDelete`、`handleKeyDown`）
+- **定数**: SCREAMING_SNAKE_CASE（例: `STORAGE_KEY`）
+- **state 変数**: camelCase（例: `tasks`、`inputText`）
 
 ## デプロイ先
+
+**https://ninpaku.github.io/task-board-20260508/**
 
 `main` ブランチへのプッシュで GitHub Actions が自動ビルド＆デプロイする。
 
